@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUVER - Panel Administrativo Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --secondary: #ffa000;
+            --danger: #d32f2f;
+            --warning: #fbc02d;
+            --success: #388e3c;
+            --info: #1976d2;
+            --dark: #1e1e1e;
+            --light: #f5f5f5;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1b5e20 0%, #2e7d32 100%);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            padding: 1.5rem 0;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            margin-bottom: 5px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-left-color: var(--secondary);
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        header {
+            height: var(--header-height);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .header-left h2 {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-logout {
+            padding: 8px 15px;
+            background: var(--danger);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 4px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .card-info h3 {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .card-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .bg-sales { background-color: var(--primary); border-bottom-color: var(--primary); }
+        .bg-orders { background-color: var(--info); border-bottom-color: var(--info); }
+        .bg-stock { background-color: var(--danger); border-bottom-color: var(--danger); }
+        .bg-earnings { background-color: var(--success); border-bottom-color: var(--success); }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-container {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            width: 300px;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .btn-add {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #fcfcfc;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #e8f5e9; color: #2e7d32; }
+        .badge-warning { background: #fff3e0; color: #ef6c00; }
+        .badge-danger  { background: #ffebee; color: #c62828; }
+        .badge-info    { background: #e3f2fd; color: #1565c0; }
+
+        /* Stock POS Interface */
+        .pos-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 1.5rem;
+        }
+
+        .pos-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .pos-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .pos-card:hover {
+            border-color: var(--primary-light);
+        }
+
+        .pos-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .pos-card-body {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .pos-card-body h4 { font-size: 0.9rem; margin-bottom: 5px; }
+        .pos-card-body p { font-weight: 700; color: var(--primary); }
+
+        .cart-panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            max-height: 70vh;
+        }
+
+        .cart-header { padding: 1.5rem; border-bottom: 1px solid #eee; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .cart-footer { padding: 1.5rem; border-top: 1px solid #eee; }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .payment-group {
+            margin-bottom: 1.5rem;
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+        }
+
+        .payment-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            width: 50%;
+            max-width: 600px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-secondary { background: #eee; color: #444; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-loss { background: var(--danger); color: white; border: none; padding: 10px 20px; border-radius: var(--radius); cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; }
+            .sidebar-header h2, .nav-item span { display: none; }
+            .main-content { margin-left: 80px; }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .pos-container { grid-template-columns: 1fr; }
+            .sidebar { left: -100%; }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Notifications */
+        #notification-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 3000;
+        }
+
+        .toast {
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 5px solid var(--primary);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-leaf"></i>
+            <h2>FRUVER PRO</h2>
+        </div>
+        <nav class="nav-menu">
+            <a class="nav-item active" onclick="switchSection('dashboard', this)">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('productos', this)">
+                <i class="fa-solid fa-apple-whole"></i>
+                <span>Productos</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('ventas', this)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Registrar Venta</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('historial', this)">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Historial Ventas</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('compras', this)">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+                <span>Compras</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('inventario', this)">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Inventario</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('proveedores', this)">
+                <i class="fa-solid fa-truck-field"></i>
+                <span>Proveedores</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('usuarios', this)">
+                <i class="fa-solid fa-users"></i>
+                <span>Usuarios</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('reportes', this)">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <span>Reportes</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('configuracion', this)">
+                <i class="fa-solid fa-gears"></i>
+                <span>Configuración</span>
+            </a>
+            <a class="nav-item" onclick="switchSection('peticiones', this)">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>Peticiones</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div class="header-left">
+                <h2 id="section-title">Dashboard Summary</h2>
+            </div>
+            <div class="header-right">
+                <a href="index.html" title="Regresar a la tienda" style="text-decoration: none; padding: 8px 15px; background: var(--secondary); color: var(--white); border-radius: var(--radius); font-weight: 600; display: flex; align-items: center; gap: 5px; margin-right: 15px;">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Ver Tienda</span>
+                </a>
+                <div class="user-profile">
+                    <span id="admin-name">Cargando...</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2e7d32&color=fff" alt="User">
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="card" onclick="goToSection('historial')">
+                        <div class="card-icon bg-sales"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                        <div class="card-info">
+                            <h3>Ventas del Día</h3>
+                            <p id="stat-daily-sales">$0</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="goToSection('historial')">
+                        <div class="card-icon bg-orders"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div class="card-info">
+                            <h3>Ventas Realizadas</h3>
+                            <p id="stat-sales-count">0</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="goToSection('inventario')">
+                        <div class="card-icon bg-stock"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="card-info">
+                            <h3>Bajo Stock</h3>
+                            <p id="stat-low-stock">0</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="goToSection('historial')">
+                        <div class="card-icon bg-earnings"><i class="fa-solid fa-vault"></i></div>
+                        <div class="card-info">
+                            <h3>Ventas Mes</h3>
+                            <p id="stat-monthly-sales">$0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Ventas Semanales</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Categorías más vendidas</h3>
+                        <canvas id="catChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PETICIONES / CONTACTO SECTION -->
+            <section id="peticiones" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fa-solid fa-envelope-open-text" style="color:var(--primary)"></i> Peticiones de Contacto</h3>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <select id="filter-estado-peticion" onchange="renderPeticiones()" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;outline:none;">
+                                <option value="todos">Todos los estados</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="revisada">Revisada</option>
+                                <option value="resuelta">Resuelta</option>
+                            </select>
+                            <button class="btn-secondary" onclick="loadPeticiones()">
+                                <i class="fa-solid fa-rotate-right"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Resumen rápido -->
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.2rem 1.5rem;background:#fafff8;border-bottom:1px solid #eee;">
+                        <div style="text-align:center;">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--warning)" id="cnt-pendiente">0</div>
+                            <div style="font-size:0.85rem;color:#777">Pendientes</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--info)" id="cnt-revisada">0</div>
+                            <div style="font-size:0.85rem;color:#777">Revisadas</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:1.8rem;font-weight:700;color:var(--success)" id="cnt-resuelta">0</div>
+                            <div style="font-size:0.85rem;color:#777">Resueltas</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Solicitud</th>
+                                <th>Petición</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peticiones-list">
+                            <tr><td colspan="8" style="text-align:center;padding:2rem;color:#999">Cargando peticiones...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PRODUCTOS SECTION -->
+            <section id="productos" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" placeholder="Buscar producto..." onkeyup="filterTable('products-table', this.value)">
+                        </div>
+                        <button class="btn-add" onclick="openProductModal()">
+                            <i class="fa-solid fa-plus"></i> Agregar Producto
+                        </button>
+                    </div>
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>P. Venta</th>
+                                <th>P. Costo</th>
+                                <th>Stock</th>
+                                <th>Proveedor</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REGISTRAR VENTA SECTION -->
+            <section id="ventas" class="section">
+                <div class="pos-container">
+                    <div class="pos-products-wrap">
+                        <div class="table-header" style="margin-bottom: 1rem; background: transparent; box-shadow: none;">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" placeholder="Escribe para buscar..." id="pos-search" onkeyup="renderPOS()">
+                            </div>
+                        </div>
+                        <div class="pos-products" id="pos-grid"></div>
+                    </div>
+                    <div class="cart-panel">
+                        <div class="cart-header">
+                            <h3><i class="fa-solid fa-cart-shopping"></i> Carrito de Venta</h3>
+                        </div>
+                        <div class="cart-items" id="cart-list">
+                            <!-- Items go here -->
+                        </div>
+                        <div class="cart-footer">
+                            <div class="cart-total">
+                                <span>TOTAL</span>
+                                <span id="cart-total-amount">$0</span>
+                            </div>
+                            <div class="form-group" style="padding-top:10px; border-top:1px dashed #eee;">
+                                <label style="font-size:0.9rem; color:#666">Método de Pago</label>
+                                <select id="payment-method">
+                                    <option value="Efectivo">Efectivo</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                    <option value="Nequi/Daviplata">Nequi/Daviplata</option>
+                                </select>
+                            </div>
+                            <button id="btn-checkout" class="btn-pay" onclick="checkoutSale()">
+                                <i class="fa-solid fa-check-circle"></i> REALIZAR VENTA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORIAL VENTAS -->
+            <section id="historial" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Historial de Transacciones</h3>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <input type="date" id="history-date" onchange="filterSalesByDate()">
+                            <button class="btn-secondary" onclick="exportSalesCSV()"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                            <button class="btn-secondary" onclick="printAllSales()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Fecha</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Método</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-history-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- COMPRAS SECTION -->
+            <section id="compras" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Compras a Proveedores</h3>
+                        <div style="display:flex;gap:8px;">
+                            <button class="btn-add" onclick="openPurchaseModal()">
+                                <i class="fa-solid fa-plus"></i> Registrar Compra
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref</th>
+                                <th>Fecha</th>
+                                <th>Proveedor</th>
+                                <th>Producto</th>
+                                <th>Cant</th>
+                                <th>Total Costo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchases-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- INVENTARIO SECTION -->
+            <section id="inventario" class="section">
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-icon bg-orders"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="card-info">
+                            <h3>Stock Total</h3>
+                            <p id="total-stock-count">0 und</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Log de Movimientos</h3>
+                        <div style="display:flex;gap:8px;">
+                            <button class="btn-add" onclick="openEntryModal()">
+                                <i class="fa-solid fa-truck-loading"></i> Registrar Entrada
+                            </button>
+                            <button class="btn-loss" onclick="registerLoss()">
+                                <i class="fa-solid fa-biohazard"></i> Registrar Pérdida
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Producto</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Motivo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-logs"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PROVEEDORES SECTION -->
+            <section id="proveedores" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Gestión de Proveedores</h3>
+                        <button class="btn-add" onclick="openProviderModal()">
+                            <i class="fa-solid fa-plus"></i> Nuevo Proveedor
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Productos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="providers-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- USUARIOS SECTION -->
+            <section id="usuarios" class="section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Gestión de Personal</h3>
+                        <button class="btn-add" onclick="openUserModal()">
+                            <i class="fa-solid fa-user-plus"></i> Agregar Empleado
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REPORTES ... (rest remains same) -->
+            <section id="reportes" class="section">
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-info">
+                            <h3>Ganancia Est. Hoy</h3>
+                            <p id="report-today-profit" style="color:var(--success)">$0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-info">
+                            <h3>Productos Dañados</h3>
+                            <p id="report-losses" style="color:var(--danger)">0 und</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid" style="margin-top: 2rem;">
+                    <div class="chart-container">
+                        <h3>Tendencia Mensual</h3>
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Top 5 Productos</h3>
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+                <div class="charts-grid" style="margin-top: 1.5rem; grid-template-columns: 1fr 1fr;">
+                    <div class="chart-container">
+                        <h3>Ventas por Método de Pago</h3>
+                        <canvas id="paymentMethodChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFIGURACION SECTION -->
+            <section id="configuracion" class="section">
+                <div class="table-container" style="padding: 2rem; max-width: 800px;">
+                    <h3>Ajustes del Negocio</h3>
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label>Nombre del Negocio</label>
+                        <input type="text" id="conf-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección Física</label>
+                        <input type="text" id="conf-addr">
+                    </div>
+                    <div class="form-group">
+                        <label>Impuesto (IVA %)</label>
+                        <input type="number" id="conf-tax">
+                    </div>
+                    <div class="form-group">
+                        <label>Símbolo de Moneda</label>
+                        <input type="text" id="conf-currency">
+                    </div>
+                    <button class="btn-primary" onclick="saveConfig()">Guardar Configuración</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- MODALS -->
+<!-- Product Modal -->
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="prod-modal-title">Agregar Producto</h3>
+            <button class="btn-close" onclick="closeModal('product-modal')">&times;</button>
+        </div>
+        <form id="product-form" onsubmit="handleProductSubmit(event)">
+            <input type="hidden" id="prod-id">
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="prod-name" required placeholder="Ej: Tomate Chonto">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="prod-type">
+                        <option value="fruta">Fruta</option>
+                        <option value="verdura">Verdura</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Unidad de Venta</label>
+                    <input type="text" id="prod-unit" placeholder="libra, kilo, unidad...">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Precio Venta ($)</label>
+                    <input type="number" id="prod-price" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Precio Costo ($)</label>
+                    <input type="number" id="prod-cost" required min="0">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Stock Actual</label>
+                    <input type="number" id="prod-stock" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Descuento (%)</label>
+                    <input type="number" id="prod-discount" min="0" max="100" value="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Proveedor</label>
+                <select id="prod-provider"></select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('product-modal')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Purchase Modal -->
+<div id="purchase-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Registrar Compra a Proveedor</h3>
+            <button class="btn-close" onclick="closeModal('purchase-modal')">&times;</button>
+        </div>
+        <form id="purchase-form" onsubmit="submitPurchaseModal(event)">
+            <div class="form-group">
+                <label>Proveedor</label>
+                <select id="purch-provider" required></select>
+            </div>
+            <div class="form-group">
+                <label>Producto</label>
+                <input type="text" id="purch-prod-name" list="product-datalist" required placeholder="Escribe el nombre del producto...">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Cantidad (Entrada a stock)</label>
+                    <input type="number" id="purch-qty" required min="1">
+                </div>
+                <div class="form-group">
+                    <label>Costo Total ($)</label>
+                    <input type="number" id="purch-cost" required min="0">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('purchase-modal')">Cancelar</button>
+                <button type="submit" class="btn-primary">Registrar Compra</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Inventory Entry Modal -->
+<div id="entry-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Registrar Entrada de Inventario</h3>
+            <button class="btn-close" onclick="closeModal('entry-modal')">&times;</button>
+        </div>
+        <form id="entry-form" onsubmit="submitEntryModal(event)">
+            <div class="form-group">
+                <label>Producto</label>
+                <input type="text" id="entry-prod-name" list="product-datalist" required placeholder="Escribe el nombre del producto...">
+            </div>
+            <div class="form-group">
+                <label>Cantidad a ingresar</label>
+                <input type="number" id="entry-qty" required min="1">
+            </div>
+            <div class="form-group">
+                <label>Motivo</label>
+                <input type="text" id="entry-motive" required value="Compra a proveedor">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('entry-modal')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Entrada</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Inventory Loss Modal -->
+<div id="loss-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Registrar Pérdida</h3>
+            <button class="btn-close" onclick="closeModal('loss-modal')">&times;</button>
+        </div>
+        <form id="loss-form" onsubmit="submitLossModal(event)">
+            <div class="form-group">
+                <label>Producto dañado/perdido</label>
+                <input type="text" id="loss-prod-name" list="product-datalist" required placeholder="Escribe el nombre del producto...">
+            </div>
+            <div class="form-group">
+                <label>Cantidad perdida</label>
+                <input type="number" id="loss-qty" required min="1">
+            </div>
+            <div class="form-group">
+                <label>Motivo</label>
+                <input type="text" id="loss-motive" required value="Producto dañado">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('loss-modal')">Cancelar</button>
+                <button type="submit" class="btn-loss" style="margin-left:0; background:var(--danger)">Registrar Pérdida</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Provider Modal -->
+<div id="provider-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="prov-modal-title">Agregar Proveedor</h3>
+            <button class="btn-close" onclick="closeModal('provider-modal')">&times;</button>
+        </div>
+        <form id="provider-form" onsubmit="submitProviderModal(event)">
+            <input type="hidden" id="prov-index">
+            <div class="form-group">
+                <label>Nombre Proveedor</label>
+                <input type="text" id="prov-name" required placeholder="Ej: Hacienda El Paraíso">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="text" id="prov-tel" placeholder="Opcional">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="prov-email" placeholder="Opcional">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Productos suministrados</label>
+                <input type="text" id="prov-products" placeholder="Ej: Duraznos, Fresas">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('provider-modal')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- User / Employee Modal -->
+<div id="user-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Agregar Empleado</h3>
+            <button class="btn-close" onclick="closeModal('user-modal')">&times;</button>
+        </div>
+        <form id="user-form" onsubmit="submitUserModal(event)">
+            <div class="form-group">
+                <label>Nombre del empleado</label>
+                <input type="text" id="emp-name" required placeholder="Ej: Juan Pérez">
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="emp-email" required placeholder="empleado@fruver.com">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Contraseña temporal</label>
+                    <input type="text" id="emp-pass" required placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="emp-role">
+                        <option value="empleado">Empleado</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal('user-modal')">Cancelar</button>
+                <button type="submit" class="btn-primary">Registrar Personal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Datalist for autocomplete -->
+<datalist id="product-datalist"></datalist>
+
+<div id="notification-box"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="./assets/scripts/api_mock.js"></script>
+<script src="./assets/scripts/admin/admin_utils.js"></script>
+<script src="./assets/scripts/admin/admin_state.js"></script>
+<script src="./assets/scripts/admin/admin_dashboard.js"></script>
+<script src="./assets/scripts/admin/admin_products.js"></script>
+<script src="./assets/scripts/admin/admin_pos.js"></script>
+<script src="./assets/scripts/admin/admin_transactions.js"></script>
+<script src="./assets/scripts/admin/admin_inventory.js"></script>
+<script src="./assets/scripts/admin/admin_providers.js"></script>
+<script src="./assets/scripts/admin/admin_users.js"></script>
+<script src="./assets/scripts/admin/admin_peticiones.js"></script>
+</body>
+</html>

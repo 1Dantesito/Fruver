@@ -1,0 +1,112 @@
+.logo-container{
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    margin-left: 50px;
+}
+.logo{
+    height: 100px;
+    width: auto;
+}
+.menu{
+    background-color: white;
+    padding: 5px;
+    margin: 0;
+}
+
+.menu li{
+    display: inline-block;
+}
+
+
+
+p{
+    color: green;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+nav a{
+    color: green;
+    text-decoration: none;
+}
+
+
+footer {
+    background-image: url("../imgs/Fruver.jpg");
+    background-size: cover;
+    height: 50px;
+    padding: 50px;
+    background-position: center;
+}
+
+footer p{
+    color: white;
+    text-align: center;
+}
+
+body{
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main{
+    flex: 1;
+}
+
+contenedor{
+    flex: 1;
+}
+
+
+
+
+nav.menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav.menu ul {
+    list-style: none;
+    display: flex;
+    margin-right: 50px;
+}
+
+nav.menu ul li {
+    margin-left: 20px;
+}
+
+
+
+
+
+
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    margin-left: 50px;
+}
+.logo {
+    height: 100px;
+    width: auto;
+}
+nav a {
+    color: green;
+    text-decoration: none;
+}
+nav ul {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+}
+nav ul li {
+    margin-right: 20px;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUVER - Iniciar Sesión</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1><a href="index.html" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-leaf"></i> FRUVER</a></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="Cambiar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor-login">
+        <form class="formulario-login" id="loginForm" onsubmit="handleLogin(event)">
+            <h2 class="titulo-login">Iniciar Sesión</h2>
+            
+            <div id="mensaje" style="color: red; text-align: center; margin-bottom: 1rem; display: none;"></div>
+
+            <section class="grupo-input">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" required>
+            </section>
+
+            <section class="grupo-input">
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" required>
+            </section>
+
+            <button type="submit" class="boton-login">INGRESAR</button>
+            <p class="registrarse">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="./assets/scripts/api_mock.js"></script>
+    <script src="./assets/scripts/main.js"></script>
+    <script>
+        async function handleLogin(e) {
+            e.preventDefault();
+            const correo = document.getElementById('correo').value;
+            const clave  = document.getElementById('clave').value;
+            const msj    = document.getElementById('mensaje');
+            msj.style.display = 'none';
+
+            try {
+                const data = await mockLogin(correo, clave);
+
+                if (data.success) {
+                    // Si la API devuelve una redirección específica (admin, super_admin)
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else if (data.role === 'super_admin' || data.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    msj.innerText = data.message || 'Correo o contraseña incorrectos.';
+                    msj.style.display = 'block';
+                }
+            } catch (error) {
+                console.error(error);
+                msj.innerText = 'Error de conexión con el servidor.';
+                msj.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

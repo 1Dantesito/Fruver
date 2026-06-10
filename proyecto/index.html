@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>FRUVER - Tienda Premium</title>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="logo">
+            <h1><i class="fa-solid fa-leaf"></i> FRUVER</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="auth-link"><a href="login.html">Iniciar Sesión</a></li>
+                <li class="auth-link"><a href="registro.html">Registro</a></li>
+                <li>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="Cambiar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h2>Frescura en tu mesa todos los días</h2>
+            <p>Seleccionamos las mejores frutas y verduras directamente del campo para ti.</p>
+        </div>
+    </main>
+
+    <section class="catalog-section">
+        <h2 class="section-title">Nuestro Catálogo</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('fruta')">Frutas</button>
+            <button class="filter-btn" onclick="filterProducts('verdura')">Verduras</button>
+        </div>
+
+        <div id="products-grid" class="products-grid">
+            <!-- Los productos se inyectarán aquí vía Axios -->
+            <div class="loader">Cargando productos frescos...</div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer (Hidden by default) -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Items del carrito irán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-totals">
+                <p>Subtotal: <span id="cart-subtotal">$0</span></p>
+                <p>Descuentos: <span id="cart-discounts">-$0</span></p>
+                <p>Envío: <span>$1,000</span></p>
+                <h3>Total: <span id="cart-total">$1,000</span></h3>
+            </div>
+            <button class="checkout-btn" onclick="goToCheckout()">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Seccion de Reseñas -->
+    <section class="reviews-section">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div id="reviews-container" class="reviews-container">
+            <!-- Reviews injected here -->
+        </div>
+        <div id="review-form-container" class="review-form-container">
+            <!-- Form injected if logged in -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 FRUVER. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <!-- Se cambia href="#" por tu enlace real, y se añade target="_blank" para abrir en otra pestaña -->
+                <a href="https://www.facebook.com/share/1CbdmpiB7T/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="http://tiktok.com/@tu_vecino_campesino" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/fruveroficial?igsh=YTBicmdjMG41bzhu" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="./assets/scripts/api_mock.js"></script>
+    <script src="./assets/scripts/main.js"></script>
+</body> 
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ============================================================
+         contacto.html
+         FRUVER ERP — Formulario de Contacto / Peticiones
+         Descripción: Página para que clientes envíen solicitudes,
+                      quejas, sugerencias o consultas al negocio.
+         Campos: Nombre, Correo, Teléfono, Petición, Fecha solicitud
+         Base de datos: Supabase → tabla contact_requests
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de contacto FRUVER. Envía tu petición, queja o sugerencia.">
+    <title>FRUVER — Contacto y Peticiones</title>
+
+    <!-- ==========================================
+         DEPENDENCIAS EXTERNAS
+         ========================================== -->
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tipografía Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ==========================================
+         ESTILOS LOCALES
+         ========================================== -->
+    <!-- Estilos dedicados del formulario de contacto -->
+    <link rel="stylesheet" href="./assets/css/contacto.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         SECCIÓN: HEADER / NAVEGACIÓN PRINCIPAL
+         Mantiene la misma estructura que index.html
+         ============================================================ -->
+    <header class="main-header">
+        <div class="logo">
+            <h1><i class="fa-solid fa-leaf"></i> FRUVER</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li class="auth-link"><a href="login.html">Iniciar Sesión</a></li>
+                <li class="auth-link"><a href="registro.html">Registro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         SECCIÓN: HERO — BANNER SUPERIOR DEL FORMULARIO
+         ============================================================ -->
+    <section class="contact-hero">
+        <span class="hero-icon">✉️</span>
+        <h2>¿En qué podemos ayudarte?</h2>
+        <p>Escríbenos tu petición, sugerencia o inconveniente. Te respondemos lo antes posible.</p>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN: TARJETAS DE INFORMACIÓN DE CONTACTO
+         ============================================================ -->
+    <div class="contact-info">
+        <!-- Información: Ubicación -->
+        <div class="info-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h4>Dirección</h4>
+            <p>Carrera 7 # 45 - 20, Bogotá</p>
+        </div>
+        <!-- Información: Teléfono -->
+        <div class="info-card">
+            <i class="fa-solid fa-phone"></i>
+            <h4>Teléfono</h4>
+            <p>300 123 4567</p>
+        </div>
+        <!-- Información: Horario -->
+        <div class="info-card">
+            <i class="fa-solid fa-clock"></i>
+            <h4>Horario</h4>
+            <p>Lun – Sáb: 6am – 7pm</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         SECCIÓN: FORMULARIO DE CONTACTO PRINCIPAL
+         Campos requeridos por el profesor:
+           1. Nombre
+           2. Correo
+           3. Teléfono
+           4. Petición
+           5. Fecha de solicitud
+         ============================================================ -->
+    <section class="contact-section">
+        <div class="contact-card">
+
+            <!-- Título interno del formulario -->
+            <h3><i class="fa-solid fa-paper-plane"></i> Enviar Petición</h3>
+            <p class="subtitle">Completa todos los campos. Tu solicitud quedará registrada en nuestra base de datos.</p>
+
+            <!-- ==========================================
+                 FORMULARIO — id="contact-form"
+                 Controlado por contacto.js
+                 ========================================== -->
+            <form id="contact-form" novalidate>
+
+                <!-- Fila 1: Nombre y Correo lado a lado -->
+                <div class="form-row">
+
+                    <!-- ==============================
+                         CAMPO 1: NOMBRE
+                         Tipo: text | Requerido: sí
+                         Validación: mínimo 3 caracteres
+                         ============================== -->
+                    <div class="form-group">
+                        <label for="campo-nombre">
+                            <i class="fa-solid fa-user"></i>
+                            Nombre completo <span style="color:#d32f2f">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="campo-nombre"
+                            name="nombre"
+                            placeholder="Ej: María García López"
+                            maxlength="100"
+                            required
+                            autocomplete="name"
+                        >
+                        <!-- Mensaje de error del campo nombre -->
+                        <span class="field-error" id="error-nombre">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Ingresa tu nombre completo (mínimo 3 caracteres).
+                        </span>
+                    </div>
+
+                    <!-- ==============================
+                         CAMPO 2: CORREO ELECTRÓNICO
+                         Tipo: email | Requerido: sí
+                         Validación: formato email válido
+                         ============================== -->
+                    <div class="form-group">
+                        <label for="campo-correo">
+                            <i class="fa-solid fa-envelope"></i>
+                            Correo electrónico <span style="color:#d32f2f">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="campo-correo"
+                            name="correo"
+                            placeholder="ejemplo@correo.com"
+                            maxlength="150"
+                            required
+                            autocomplete="email"
+                        >
+                        <!-- Mensaje de error del campo correo -->
+                        <span class="field-error" id="error-correo">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Ingresa un correo electrónico válido.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Teléfono y Fecha lado a lado -->
+                <div class="form-row">
+
+                    <!-- ==============================
+                         CAMPO 3: TELÉFONO
+                         Tipo: tel | Requerido: sí
+                         Validación: 7 a 15 dígitos
+                         ============================== -->
+                    <div class="form-group">
+                        <label for="campo-telefono">
+                            <i class="fa-solid fa-phone"></i>
+                            Teléfono de contacto <span style="color:#d32f2f">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="campo-telefono"
+                            name="telefono"
+                            placeholder="Ej: 3101234567"
+                            maxlength="20"
+                            required
+                            autocomplete="tel"
+                        >
+                        <!-- Mensaje de error del campo teléfono -->
+                        <span class="field-error" id="error-telefono">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Ingresa un número de teléfono válido (7 a 15 dígitos).
+                        </span>
+                    </div>
+
+                    <!-- ==============================
+                         CAMPO 5: FECHA DE SOLICITUD
+                         Tipo: date | Requerido: sí
+                         Valor por defecto: fecha de hoy
+                         ============================== -->
+                    <div class="form-group">
+                        <label for="campo-fecha">
+                            <i class="fa-solid fa-calendar-day"></i>
+                            Fecha de solicitud <span style="color:#d32f2f">*</span>
+                        </label>
+                        <input
+                            type="date"
+                            id="campo-fecha"
+                            name="fecha_solicitud"
+                            required
+                        >
+                        <!-- Mensaje de error del campo fecha -->
+                        <span class="field-error" id="error-fecha">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Selecciona una fecha válida.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Fila Nueva: Imagen de evidencia -->
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="campo-imagen">
+                            <i class="fa-solid fa-image"></i>
+                            URL de Imagen/Evidencia (Opcional)
+                        </label>
+                        <input
+                            type="url"
+                            id="campo-imagen"
+                            name="imagen_url"
+                            placeholder="https://ejemplo.com/foto.jpg"
+                        >
+                    </div>
+                </div>
+
+                <!-- ==============================
+                     CAMPO 4: PETICIÓN / MENSAJE
+                     Tipo: textarea | Requerido: sí
+                     Validación: mínimo 20 caracteres
+                     ============================== -->
+                <div class="form-group">
+                    <label for="campo-peticion">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        Petición o mensaje <span style="color:#d32f2f">*</span>
+                    </label>
+                    <textarea
+                        id="campo-peticion"
+                        name="peticion"
+                        placeholder="Describe tu solicitud, queja o sugerencia con el mayor detalle posible..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                    <!-- Mensaje de error del campo petición -->
+                    <span class="field-error" id="error-peticion">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        La petición debe tener al menos 20 caracteres.
+                    </span>
+                    <!-- Contador de caracteres -->
+                    <div class="char-counter">
+                        <span id="char-count">0</span> / 1000 caracteres
+                    </div>
+                </div>
+
+                <!-- ==============================
+                     BOTÓN DE ENVÍO DEL FORMULARIO
+                     ============================== -->
+                <button type="submit" class="btn-submit" id="btn-enviar">
+                    <div class="spinner" id="spinner"></div>
+                    <i class="fa-solid fa-paper-plane" id="btn-icon"></i>
+                    <span id="btn-text">Enviar Petición</span>
+                </button>
+
+            </form>
+
+            <!-- ==========================================
+                 MENSAJE DE ÉXITO — visible tras envío exitoso
+                 Controlado por contacto.js
+                 ========================================== -->
+            <div class="success-box" id="success-box">
+                <div class="success-icon">✅</div>
+                <h3>¡Petición enviada con éxito!</h3>
+                <p>Tu solicitud ha quedado registrada en nuestra base de datos.<br>
+                   Te contactaremos al correo indicado en las próximas 24 horas.</p>
+                <button class="btn-new" onclick="resetForm()">
+                    <i class="fa-solid fa-plus"></i> Enviar otra petición
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN: FOOTER
+         ============================================================ -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 FRUVER. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1CbdmpiB7T/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="http://tiktok.com/@tu_vecino_campesino" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/fruveroficial?igsh=YTBicmdjMG41bzhu" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         SCRIPTS — AL FINAL DEL BODY (buena práctica de rendimiento)
+         ============================================================ -->
+    <!-- Librería oficial de Supabase (cliente JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <!-- Capa de datos: funciones de conexión a Supabase -->
+    <script src="./assets/scripts/api_mock.js"></script>
+    <!-- Lógica del formulario: validación y envío -->
+    <script src="./assets/scripts/contacto.js"></script>
+    <!-- Lógica global: manejo de sesión y navegación -->
+    <script src="./assets/scripts/main.js"></script>
+
+</body>
+</html>

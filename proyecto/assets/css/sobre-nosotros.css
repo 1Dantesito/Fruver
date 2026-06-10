@@ -1,0 +1,224 @@
+.logo-container{
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    margin-left: 50px;
+}
+.logo{
+    height: 100px;
+    width: auto;
+}
+.menu{
+    background-color: white;
+    padding: 5px;
+    margin: 0;
+}
+
+.menu li{
+    display: inline-block;
+}
+
+.contenedor-video{
+    display: flex;
+    justify-content: center;
+    margin: 50px;
+}
+
+.articulo{
+    text-align: center;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.articulo p{
+    font-size: 18px;
+    max-width: 800px; /* limita el ancho del texto a 800px para evitar que se extienda demasiado*/
+    line-height: 1.6; /* Espacio entre lineas para mejorar la lectura*/
+    margin: 0 auto;
+}
+
+h2{
+    color: #333;
+    text-align: center;
+}
+
+p{
+    color: green;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+nav a{
+    color: green;
+    text-decoration: none;
+}
+
+nav ul{
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li{
+    margin-right: 20px;
+}
+div >p{
+    font-style: italic;
+    color: aliceblue;
+}
+
+a:hover{
+    text-decoration: none;
+    color: orange;
+}
+
+body{
+    background-color: aqua;
+    margin: 0;
+}
+
+footer {
+    background-image: url("../imgs/Fruver.jpg");
+    background-size: cover;
+    height: 50px;
+    padding: 50px;
+    background-position: center;
+}
+
+footer p{
+    color: white;
+    text-align: center;
+}
+
+.seccion{
+    text-align: left;
+    padding: 10px;
+    background-color: #f5f5f5;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 800px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    border: black 2px solid;
+}
+
+.seccion img {
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.seccion input{
+    width: 100%;
+}
+
+.seccion textarea{
+    width: 100%;
+}
+
+.menu-contacto{
+    background-color: white;
+    padding: 5px;
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.boton-seccion{
+    width: 100%; /*Ocupa todo l ancho del contenedor*/
+    padding: 5px; /*Relleno interno*/
+    background-color: #007bff;
+    border: none; /*Sin borde*/
+    border-radius: 5px; /*Bordes redondeados*/
+    color: white; /*Texto blanco*/
+    cursor: pointer; /*Cambia el cursor a una mano*/
+    font-size: 12px;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+
+
+/* Contenedor principal */
+.contenedor {
+    display: flex;
+    justify-content: flex-start; /* Alinea los recuadros a la izquierda */
+    align-items: center;
+    gap: 10px; /* Reduce el espacio entre los recuadros */
+    margin: 20px auto; /* Ajusta el margen superior/inferior */
+    width: 80%;
+}
+
+/* Estilos de la sección Sobre Nosotros */
+.sobre-nosotros {
+    width: 50%;
+    background-color: lightblue;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid black;
+    
+}
+
+/* Estilos de la sección de Imagen */
+.imagen {
+    width: 40%;
+    padding: 20px;
+    border-radius: 5px;
+    border: 2px solid black;
+    
+}
+
+/* Imagen dentro del div */
+.imagen img {
+    width: 100%;
+    height: auto;
+    
+    
+}
+
+.sobre-nosotros h2,
+.imagen h2 {
+    text-align: left;
+}
+
+header h1 {
+    font-size: 30px; 
+}
+
+
+.sobre-nosotros h2 {
+    text-align: left;
+    margin-bottom: 15px;
+    color: black; 
+}
+
+.sobre-nosotros p {
+    color: black !important;
+}
+
+.imagen h2 {
+    text-align: left;
+    margin-bottom: 15px; /* Ajusta este valor según lo necesites */
+}
+
+.imagen img:hover{
+    transform:scale(1.1); /*Aumenta la imagen en un 10% al pasar el cursor*/
+}
+
+
+
+
+header {
+    background-color: cyan; /* azul fuerte */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}

@@ -1,0 +1,109 @@
+/* Estilo básico del cuerpo */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to bottom, #654ea3, #eaafc8);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor principal (igual al de login) */
+.contenedor-login {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+/* Título del formulario */
+.titulo-login {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Grupos de entrada */
+.grupo-input {
+    position: relative;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 15px 0;
+    background: none;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.grupo-input label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 16px;
+    color: #999;
+    transition: 0.3s ease all;
+    pointer-events: none;
+    padding-left: 5px;
+}
+
+.grupo-input input:focus + label,
+.grupo-input input:valid + label {
+    top: -25px;
+    font-size: 12px;
+    color: #007bff;
+}
+
+/* Botón de envío */
+.boton-login {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to right,#654ea3,#eaafc8);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+}
+
+.boton-login:hover {
+    background: linear-gradient(to right, #eaafc8, #654ea3);
+}
+
+/* Texto de registro */
+.registrarse {
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    margin-top: 20px;
+}
+
+.registrarse a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Mensajes de error */
+.error {
+    color: red;
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid red;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}

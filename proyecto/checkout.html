@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUVER - Checkout</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            display: flex;
+            gap: 2rem;
+            padding: 3rem 5%;
+            align-items: flex-start;
+        }
+        .checkout-form {
+            flex: 2;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .checkout-summary {
+            flex: 1;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        .checkout-form h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .payment-methods label {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .payment-methods input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1><a href="index.html" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-leaf"></i> FRUVER</a></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="Cambiar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        
+        <form class="checkout-form" id="checkoutForm" onsubmit="procesarPago(event)">
+            <h3>Datos de Envío</h3>
+            <section class="grupo-input">
+                <label for="direccion">Dirección Completa</label>
+                <input type="text" id="direccion" required placeholder="Ej: Calle 123 #45-67">
+            </section>
+            
+            <section class="grupo-input">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" id="ciudad" required value="Bogotá">
+            </section>
+
+            <h3>Datos Bancarios (Pago Seguro)</h3>
+            <div class="grupo-input">
+                <label for="tarjeta">Número de Tarjeta</label>
+                <input type="text" id="tarjeta" required placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <section class="grupo-input" style="flex: 1;">
+                    <label for="vencimiento">Vencimiento</label>
+                    <input type="text" id="vencimiento" required placeholder="MM/AA" maxlength="5">
+                </section>
+                <section class="grupo-input" style="flex: 1;">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" required placeholder="123" maxlength="4">
+                </section>
+            </div>
+            
+            <div id="msj-pago" style="display: none; padding: 10px; border-radius: 5px; margin-bottom: 1rem;"></div>
+
+            <button type="submit" class="boton-login" id="btn-pagar">CONFIRMAR Y PAGAR</button>
+        </form>
+
+        <div class="checkout-summary">
+            <h3>Resumen de Pedido</h3>
+            <div id="resumen-items"></div>
+            
+            <div class="summary-item" style="margin-top: 2rem;">
+                <span>Subtotal</span>
+                <span id="resumen-subtotal">$0</span>
+            </div>
+            <div class="summary-item">
+                <span>Descuentos</span>
+                <span id="resumen-descuentos">-$0</span>
+            </div>
+            <div class="summary-item">
+                <span>Costo de Envío</span>
+                <span>$1.000</span>
+            </div>
+            <div class="summary-item summary-total">
+                <span>Total a Pagar</span>
+                <span id="resumen-total">$0</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="./assets/scripts/api_mock.js"></script>
+    <script src="./assets/scripts/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('fruver_cart');
+            if (saved) {
+                cart = JSON.parse(saved);
+                if (cart.length === 0) {
+                    alert("Tu carrito está vacío.");
+                    window.location.href = 'index.html';
+                    return;
+                }
+                // Verificar sesión antes de mostrar checkout
+                const session = JSON.parse(localStorage.getItem('fruver_session'));
+                if (!session) {
+                    // Guardar carrito para restaurar después del login
+                    sessionStorage.setItem('fruver_cart_pending', saved);
+                    alert('Para comprar necesitas iniciar sesión.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                renderResumen();
+            } else {
+                alert("Tu carrito está vacío.");
+                window.location.href = 'index.html';
+            }
+        });
+
+        function renderResumen() {
+            const itemsContainer = document.getElementById('resumen-items');
+            let subtotal = 0;
+            let descuentos = 0;
+            const envio = 1000;
+
+            itemsContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                const precio = parseFloat(item.precio);
+                const desc = parseFloat(item.descuento);
+                
+                const lineVal = precio * item.quantity;
+                subtotal += lineVal;
+
+                let realPrice = precio;
+
+                if (desc > 0) {
+                    descuentos += (lineVal * (desc / 100));
+                    realPrice = precio - (precio * (desc/100));
+                }
+
+                itemsContainer.innerHTML += `
+                    <div class="summary-item">
+                        <span>${item.quantity}x ${item.nombre} (${item.unidad || 'unidad'})</span>
+                        <span>$${(realPrice * item.quantity).toLocaleString('es-CO')}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('resumen-subtotal').innerText = "$" + subtotal.toLocaleString('es-CO');
+            document.getElementById('resumen-descuentos').innerText = "-$" + descuentos.toLocaleString('es-CO');
+            
+            const total = subtotal - descuentos + envio;
+            document.getElementById('resumen-total').innerText = "$" + total.toLocaleString('es-CO');
+        }
+
+        async function procesarPago(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-pagar');
+            const msj = document.getElementById('msj-pago');
+            
+            btn.disabled = true;
+            btn.innerText = "PROCESANDO...";
+
+            const payload = {
+                direccion: document.getElementById('direccion').value + " - " + document.getElementById('ciudad').value,
+                datos_bancarios: "Tarjeta terminada en " + document.getElementById('tarjeta').value.slice(-4),
+                carrito: cart
+            };
+
+            try {
+                const data = await mockCheckout(payload);
+                if (data.success) {
+                    msj.style.display = 'block';
+                    msj.style.backgroundColor = '#d4edda';
+                    msj.style.color = '#155724';
+                    msj.innerText = '¡Compra realizada con éxito! Redirigiendo...';
+                    
+                    localStorage.removeItem('fruver_cart');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                } else {
+                    msj.style.display = 'block';
+                    msj.style.backgroundColor = '#f8d7da';
+                    msj.style.color = '#721c24';
+                    msj.innerText = data.message || 'Error al procesar el pago.';
+                    
+                    if (data.redirect) {
+                        setTimeout(() => {
+                            window.location.href = data.redirect;
+                        }, 2000);
+                    }
+                    btn.disabled = false;
+                    btn.innerText = "CONFIRMAR Y PAGAR";
+                }
+            } catch (error) {
+                console.error(error);
+                msj.style.display = 'block';
+                msj.style.backgroundColor = '#f8d7da';
+                msj.style.color = '#721c24';
+                msj.innerText = 'Error de conexión. Intente nuevamente.';
+                btn.disabled = false;
+                btn.innerText = "CONFIRMAR Y PAGAR";
+            }
+        }
+    </script>
+</body>
+</html>

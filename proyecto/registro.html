@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUVER - Registro</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1><a href="index.html" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-leaf"></i> FRUVER</a></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="Cambiar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor-login">
+        <form class="formulario-login" id="registroForm" onsubmit="handleRegistro(event)">
+            <h2 class="titulo-login">Registro de Usuario</h2>
+            
+            <div id="mensaje" style="text-align: center; margin-bottom: 1rem; display: none;"></div>
+
+            <section class="grupo-input">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" required>
+            </section>
+
+            <section class="grupo-input">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" required>
+            </section>
+
+            <section class="grupo-input">
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" required>
+            </section>
+
+            <button type="submit" class="boton-login">REGISTRARSE</button>
+            <p class="registrarse">¿Ya tienes cuenta? <a href="login.html">Inicia Sesión</a></p>
+        </form>
+    </main>
+
+    <script src="./assets/scripts/api_mock.js"></script>
+    <script src="./assets/scripts/main.js"></script>
+    <script>
+        async function handleRegistro(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const clave  = document.getElementById('clave').value;
+            const msj    = document.getElementById('mensaje');
+            const btn    = document.querySelector('.boton-login');
+
+            msj.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Registrando...';
+
+            try {
+                const data = await mockRegistro(nombre, correo, clave);
+
+                if (data.success) {
+                    msj.style.color = '#2ecc71';
+                    msj.innerText = '¡Registro exitoso! Redirigiendo al inicio de sesión...';
+                    msj.style.display = 'block';
+                    setTimeout(() => { window.location.href = 'login.html'; }, 2000);
+                } else {
+                    msj.style.color = 'red';
+                    msj.innerText = data.message || 'Error al registrar.';
+                    msj.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'REGISTRARSE';
+                }
+            } catch (error) {
+                console.error(error);
+                msj.style.color = 'red';
+                msj.innerText = 'Error de conexión con el backend.';
+                msj.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = 'REGISTRARSE';
+            }
+        }
+    </script>
+</body>
+</html>
